@@ -7,7 +7,7 @@
 import { useId, useState } from "react";
 
 export type AskAgentLabels = { title: string; lead: string; copy: string; copied: string; mcp: string; setup: string; foot: string };
-const DEFAULT: AskAgentLabels = { title: "Use your own AI agent", lead: "Use Claude Code, Codex, or Muse Code to verify this finding or propose a fix in your repository.", copy: "Copy AI agent instructions", copied: "Copied", mcp: "You can also connect your AI agent to SaveBell through MCP.", setup: "How to connect MCP", foot: "Your agent works in your repository. No code changes without your approval." };
+const DEFAULT: AskAgentLabels = { title: "Use your own AI agent", lead: "Use Claude Code, Codex, or another coding agent to verify this finding or propose a fix in your repository.", copy: "Copy AI agent instructions", copied: "Copied", mcp: "You can also connect your AI agent to SaveBell through MCP.", setup: "How to connect MCP", foot: "Your agent works in your repository. No code changes without your approval." };
 
 export function agentPrompt(id: string, verified: boolean) {
   return verified
