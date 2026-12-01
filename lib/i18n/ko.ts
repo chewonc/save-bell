@@ -145,7 +145,7 @@ export const dict: Partial<Dict> = {
   pillar1_t: "추측이 아닌 근거",
   pillar1_d: "SaveBell는 영향을 받는 코드를 찾아 각 결과의 근거를 보여줍니다.",
   pillar2_t: "AI agent와 연동",
-  pillar2_d: "MCP로 Claude Code, Codex 또는 Muse Code를 연결해 editor에서 위협을 조사하고 수정하세요.",
+  pillar2_d: "MCP로 Claude Code, Codex 같은 코딩 에이전트를 연결해 editor에서 위협을 조사하고 수정하세요.",
   pillar3_t: "승인 없이는 아무것도 변경되지 않습니다",
   pillar3_d: "SaveBell가 PR을 만들거나 코드를 푸시하기 전에 제안된 변경 사항을 검토하세요.",
   loop_threat: "위협",

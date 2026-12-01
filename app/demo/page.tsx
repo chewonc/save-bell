@@ -1,6 +1,6 @@
 // Public demo index (no sign-in): real SaveBell results on the evaluation fixtures in this public repository.
 import Link from "next/link";
-import { SparkBadge, StatusPill } from "@/components/alerts";
+import { StatusPill } from "@/components/alerts";
 import { CredibilityChip } from "@/components/credibility";
 import { demoAssessments, demoHref } from "@/lib/demo";
 import { demoPath } from "@/lib/demo-path";
@@ -30,7 +30,7 @@ export default async function DemoIndex() {
         <ul className="border hair rounded-[8px] bg-raised">
           {rows.map(({ a, f, title, where, status }) => (
             <li key={a.id} className="grid gap-1.5 px-4 sm:px-5 py-4 border-b hair last:border-0">
-              <div className="flex flex-wrap items-center gap-2"><StatusPill s={status} /><CredibilityChip c={f?.credibility} compact /><SparkBadge a={a} label={d.analysed_by_spark} /></div>
+              <div className="flex flex-wrap items-center gap-2"><StatusPill s={status} /><CredibilityChip c={f?.credibility} compact /></div>
               <Link href={demoHref(a.id)} className="text-[calc(15px*var(--ui))] font-semibold leading-snug no-underline hover:underline">{title}</Link>
               <div className="text-[calc(13px*var(--ui))] text-ink2 mono [overflow-wrap:anywhere]">{demoPath(a.repo)}{where.kind === "file" || where.kind === "package" ? ` · ${where.text}` : ""}</div>
             </li>

@@ -2,7 +2,7 @@
 // with no actions: no fix, no verify, no agent prompt, no notifications. Anything that is not a public demo is a 404.
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SparkBadge, StatusPill, firstSentence, suggestedFix } from "@/components/alerts";
+import { StatusPill, firstSentence, suggestedFix } from "@/components/alerts";
 import { CredibilityChip, CredibilityPanel } from "@/components/credibility";
 import { demoAssessment } from "@/lib/demo";
 import { demoPath } from "@/lib/demo-path";
@@ -36,7 +36,7 @@ export default async function DemoCase({ params }: { params: Promise<{ id: strin
       <div className="grid gap-3">
         <Link href="/demo" className="text-[calc(13px*var(--ui))] no-underline hover:underline w-fit">← Demo findings</Link>
         <p className="text-[calc(12px*var(--ui))] text-ink2">Public demo on an evaluation fixture in this open-source repository. Read-only.</p>
-        <div className="flex flex-wrap items-center gap-2"><StatusPill s={status} /><CredibilityChip c={f?.credibility} l={{ none: d.report_not_checked, prefix: d.report_prefix }} /><SparkBadge a={a} label={d.analysed_by_spark} /></div>
+        <div className="flex flex-wrap items-center gap-2"><StatusPill s={status} /><CredibilityChip c={f?.credibility} l={{ none: d.report_not_checked, prefix: d.report_prefix }} /></div>
         <h1 className="text-[calc(26px*var(--ui))] sm:text-[calc(30px*var(--ui))] font-semibold tracking-[-0.02em] leading-tight">{tidy(plainTitle(a, f, loc, w?.tech_tags, w?.packages.map((p) => p.name)))}</h1>
         <div className="text-[calc(13px*var(--ui))] text-ink2 mono [overflow-wrap:anywhere]">{demoPath(a.repo)}</div>
         {loc && a.verdict !== "Not Affected" && ghUrl && <div className="text-[calc(13px*var(--ui))] text-ink2"><span>{verified ? d.affected_at : d.potentially_affected}: </span><a href={ghUrl} target="_blank" rel="noreferrer" className="mono [overflow-wrap:anywhere]">{`${loc.file}:${loc.from}${loc.to !== loc.from ? `-${loc.to}` : ""}`} ↗</a></div>}

@@ -50,7 +50,7 @@ export const en = {
   step3_t: "You get a plain alert", step3_d: "What's wrong, where, and how sure we are. Unconfirmed issues are clearly marked as possible.",
   step4_t: "Fix it with your approval", step4_d: "Open the exact line on GitHub, or let your own AI coding agent fix it in your editor.",
   pillar1_t: "Evidence, not guesses", pillar1_d: "SaveBell identifies the affected code and shows the evidence behind each finding.",
-  pillar2_t: "Works with your AI agent", pillar2_d: "Connect Claude Code, Codex, or Muse Code through MCP to investigate and fix threats in your editor.",
+  pillar2_t: "Works with your AI agent", pillar2_d: "Connect Claude Code, Codex, or another coding agent through MCP to investigate and fix threats in your editor.",
   pillar3_t: "Nothing changes without your approval", pillar3_d: "Review proposed changes before SaveBell creates a PR or pushes code.",
   loop_threat: "Threat", loop_code: "Your code", loop_alert: "Alert", loop_fix: "Fix", loop_ago: "Security advisory · 12 min ago", loop_threat_title: "Token verification bypass in a popular JWT library",
   loop_checked: "acme/api · checked against your repository", loop_example: "Example", loop_alert_title: "Your login tokens could be forged", loop_fix_text: "Upgrade the library and pin the allowed algorithm.", loop_ask_agent: "Ask your AI agent",
