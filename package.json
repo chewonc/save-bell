@@ -18,7 +18,7 @@
     "better-auth": "^1.7.15",
     "diff": "^8.0.4",
     "fast-xml-parser": "^5.11.2",
-    "next": "16.4.3",
+    "next": "16.5.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "semver": "^7.8.5",
@@ -35,7 +35,7 @@
     "@types/semver": "^7.8.0",
     "@types/web-push": "^3.6.4",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
