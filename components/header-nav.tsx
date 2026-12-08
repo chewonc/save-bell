@@ -22,7 +22,8 @@ export function HeaderNav({ user, authReady, labels, locale = "en", languages = 
   if (!user) return (
     <div className="flex items-center gap-3 text-[calc(13px*var(--ui))]">
       {languages.length > 1 && <LanguageSwitcher current={locale} languages={languages} compact />}
-      {authReady ? <button type="button" className="btn" onClick={() => signInWithGitHub(path === "/" ? "/alerts" : path)}>{labels.signIn}</button>
+      {/* The home page has its own Sign in button below the headline, so the header shows none there. */}
+      {path === "/" ? null : authReady ? <button type="button" className="btn" onClick={() => signInWithGitHub(path)}>{labels.signIn}</button>
         : <span className="text-ink2 text-[calc(12px*var(--ui))]" title="Set BETTER_AUTH_SECRET, GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET">{labels.notConfigured}</span>}
     </div>
   );
