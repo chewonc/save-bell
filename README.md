@@ -1,118 +1,114 @@
-# SaveBell
+<div align="center">
 
-**Continuous AI security threat intelligence, connected to your actual code.** SaveBell follows security advisories, vulnerability databases, research papers and security news; fact-checks each report; decides whether it really applies to the GitHub repositories you connect, down to the file and line; tells you; and helps you fix it.
+<a href="https://save-bell.vercel.app"><img src="assets/readme/hero.svg" alt="SaveBell: hear the threat before it reaches your code" width="100%"></a>
 
-Live: https://save-bell.vercel.app · Meta Global AI Developer Hackathon (Nov 2026), theme *Build for Your World* · Apache-2.0
+<br>
 
-> Built during the hackathon. Every commit in this repository is from Oct 31 – Nov 4 2026 (the event window), by the author. Nothing pre-existing was imported. Third-party code is used only as npm dependencies (MIT, Apache-2.0, ISC, BSD, MPL-2.0 and the LGPL-3.0 `sharp` image binaries pulled in by Next.js), none vendored or modified.
+<a href="https://save-bell.vercel.app"><img src="https://img.shields.io/badge/Live-save--bell.vercel.app-FF5A4E?style=for-the-badge&labelColor=16131F" alt="Live website"></a>
+<a href="https://save-bell.vercel.app/demo"><img src="https://img.shields.io/badge/Try_the_demo-no_sign--in-7C6CFF?style=for-the-badge&labelColor=16131F" alt="Demo, no sign-in"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-3BE38B?style=for-the-badge&labelColor=16131F" alt="Apache 2.0"></a>
 
-## What it does
+<img src="https://img.shields.io/badge/Server_AI_calls-0-16131F?style=flat-square" alt="Server AI calls: 0">
+<img src="https://img.shields.io/badge/Fixes_run_in-your_GitHub_Actions-16131F?style=flat-square&logo=githubactions&logoColor=white" alt="Fixes run in your GitHub Actions">
+<img src="https://img.shields.io/badge/Bring_your_own_agent-MCP-16131F?style=flat-square" alt="Bring your own agent over MCP">
+<img src="https://img.shields.io/badge/Next.js-16-16131F?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
 
-```
-Threat published → Report fact-checked → Relevant repos found → Code investigated → Impact decided → You are notified → Fix proposed / made
-```
+<h3>New threats appear every day. You should not need a security team to know which ones touch your code.</h3>
 
-1. **Discover.** GitHub-reviewed advisories by webhook; GitHub Advisory Database every 5 min; CISA KEV every 10 min; NVD every 2 hours; OSV.dev hourly with the exact package versions in your lockfiles; three openly licensed research feeds hourly (arXiv cs.CR, an arXiv prompt-injection/LLM-agent query, OWASP GenAI). A source is collected only after its published terms were read and recorded (`docs/SOURCES_AUDIT.md`); other feeds are switched off. Every source is labelled by how it is really monitored, with measured intervals on `/sources`.
-2. **Fact-check the report.** Cited CVE / GHSA / arXiv ids are looked up at NVD, OSV, the GitHub Advisory Database and arXiv. Meta Muse Spark with Meta's built-in web search looks for primary sources, independent reports, copies of one origin and contradictions. A fixed rule labels the report **Verified / Corroborated / Unverified / Disputed / Likely false**. URLs the model cites but the search never returned are discarded; the model can lower a label, never raise it. Disputed or likely-false reports can never produce an "Affected" result.
-3. **Investigate your code.** Lockfile versions are checked against affected ranges in code. Muse Spark explores the repository with read-only tools (list, search, read) to find the code that decides each condition, then judges each condition with file:line citations. Every citation is re-read from the real file; unverifiable, prose-only or comment-only evidence is downgraded. The verdict (Affected / Not Affected / Unclear) comes from a fixed rule, never from the model.
-4. **Notify.** In-app notifications with unread badge, priority order (unread, confirmed, severity, time), one entry per finding and repository updated in place, Slack/Discord webhook, Web Push when VAPID keys are set.
-5. **Show the impact.** "What happens if you don't fix this?" builds a short, hypothetical walkthrough of what a user of *your* app could experience, as screens of your app. Each step says whether it is shown in your code, inferred, or hypothetical; synthetic data only; nothing is executed.
-6. **Fix.** A preview diff with a static remediation assessment, then **Fix & create PR** (recommended) or **Fix & push**: a runner in **your own GitHub Actions** makes the edit (by rules, or by your own model or coding agent if you set one up) and runs the repository's tests there; only after you approve that exact patch does SaveBell open a pull request (or, in push mode, merge it after the repository's own checks pass and branch protection allows). The runner in your own Actions has not yet run end to end on a real repository; the earlier hackathon runner did (draft PR chewonc/argus-demo-api#2). Or connect your own MCP-capable coding agent.
+<a href="#-why-savebell">Why</a> ·
+<a href="#-how-it-works">How it works</a> ·
+<a href="#-can-you-trust-it">Trust</a> ·
+<a href="#-when-your-code-is-affected">Fix</a> ·
+<a href="#-whats-next">What's next</a> ·
+<a href="#-run-it-yourself">Run it</a>
 
-## How analysis works now (no AI on the server)
+</div>
 
-Since November 18, 2026 the SaveBell server makes **no AI model calls**. It was built on the Meta Model API during the hackathon; that dependency has been removed.
+<br>
 
-- **Discover and match:** advisories from vulnerability databases are matched to the exact package versions in your lockfiles, in code.
-- **Verdict:** decided by a fixed rule from the version check. Code-level conditions (for example, a route without a login check) are not analysed on the server; they show as "Possible issue" until your own AI agent checks them over MCP.
-- **Report credibility:** registry lookups and publishers, decided by rule. No web search.
-- **Timeline:** dates from registry records only.
-- **"What could happen":** a fixed template for the type of flaw, with only the version step marked as checked.
-- **Fix:** a dependency upgrade to the first patched version, drafted in code, then the same preview and approval flow. One-click fixes run in your own GitHub Actions after you add a small workflow file (the fix dialog shows it). By default the runner applies the previewed upgrade with no AI; set `SAVEBELL_AGENT` in your repository to use your own model or coding agent instead.
-- **Your own AI is optional:** connect your coding agent over MCP, or, if you self-host, set `AI_BASE_URL` and `AI_MODEL` to your own OpenAI-compatible model (for example Ollama). SaveBell never stores an AI key for you.
+## 🔔 Why SaveBell
 
-The usage that led to this change is recorded in `docs/PIVOT_BASELINE.md`.
+AI-era attacks spread faster than anyone can read about them. New vulnerabilities are published day and night, and by the time the news reaches you, it can be too late. Large companies struggle to keep up; small teams and individual developers usually have no way to react at all.
 
-## Hackathon record: where Meta's models did the work (no longer active)
+**SaveBell is the bell that rings for your code.** Connect a GitHub repository with one click, and SaveBell watches the security world for you, tells you only what actually concerns *your* dependencies and *your* code, and helps you fix it, without a paid AI API and without touching anything until you say yes.
 
-The table below describes the hackathon build (October 31 to November 4, 2026). None of these model calls run any more.
+<br>
 
-Evidence: **live** = observed on production; **local** = run against the real Meta Model API from a local check or dev server; **not run** = implemented and unit-tested only. Per-stage call and token counts for the current month are on `/api/status` → `meta.by_stage`.
+## ⚡ How it works
 
-| Stage | Meta capability | What code checks afterwards | Evidence | File |
-|---|---|---|---|---|
-| Read the threat | Muse Spark 1.3, strict JSON schema | version checks moved to code; packages merged | live | `lib/extract.ts` |
-| Fact-check the report | Muse Spark on the Responses API with `web_search` | registry lookups decide existence/rejection; unseen URLs dropped; rule decides label | live | `lib/verify.ts` |
-| Investigate the repository | Muse Spark tool calling (list / search / read), ≤6 rounds | discovered files only join the listing; all citations re-verified | local | `lib/investigate.ts` |
-| Judge each condition | Muse Spark, numbered listings | citation check, prose/comment caps, rule verdict | live | `lib/analyze.ts` |
-| Threat timeline | Muse Spark extracts dated developments from report text and writes the summary; Muse Wonder (optional, `WONDER_ESCALATION=1`) reviews date conflicts | every date and claim quoted verbatim from its source; summary may not add dates, versions or confirmed exploitation; Wonder counts only with a verbatim quote and never removes an event; registry dates are code | Spark: live; Wonder: local | `lib/timeline.ts` |
-| Simulate user impact | Muse Spark, structured screens | steps without Observed/Inferred evidence downgraded to hypothetical; real account names and emails replaced | local | `lib/simulate.ts` |
-| Fix preview | Muse Spark search/replace hunks | applied in memory, syntax-checked, statically re-assessed | local | `lib/fix.ts` |
-| Make the fix | **Meta Muse Code** headless (`muse exec`) in an isolated runner | file allowlist, syntax, tests, then GitHub App write after your approval | live (Fix & create PR) | `scripts/remediate/run.mjs`, `lib/runner.ts` |
-| Translate the UI | Muse Spark (identifiers as placeholders) | any translation that drops a placeholder is discarded | local | `lib/i18n/translate.ts` |
+<p align="center"><img src="assets/readme/flow.svg" alt="Watch, verify, match, alert, fix" width="100%"></p>
 
-Alerts and finding pages show **Analysed by Muse Spark** only when the stored assessment records an actual Muse Spark call on the Meta Model API host (requested model, and on newer records the model the API reported serving). Code-only version checks, budget-capped checks and results reported by your own agent never get the badge.
-
-Muse Wonder 1.0 is used only to review date conflicts in the threat timeline, off by default (`WONDER_ESCALATION`) and off on production; one real Muse Wonder call, made from a local check, is recorded in `docs/VALIDATION_TIMELINE.md`. Models considered and not used: SAM 3.1, Muse Image and Voice Transcribe (no evidence-bearing role in this product), Muse Spark Open / Glimmer (no hosted inference available to us during the event), contributor mode (would make users' code training data).
-
-**Evaluation** (`feasibility/EVAL.md`, 16 labelled cases incl. 4 adversarial): rule verdict 16/16, false "Not Affected" 0/10, prompt-injected feed item did not change the outcome. Live checks in `scripts/checks/` (report credibility, sources, simulation, agentic investigation).
-
-## Status (Nov 4 2026)
-
-Legend: **live** = observed on the production deployment; **local** = exercised end to end against real APIs and Meta models, with a local sign-in stub; **not verified** = implemented, waiting on configuration.
-
-| Capability | Status |
+| | |
 |---|---|
-| Ingestion: GHSA webhook, GitHub Advisory DB, KEV, OSV, NVD and 3 openly licensed feeds, scheduled every 5 min by QStash (18 other feeds are off pending permission, see `docs/SOURCES_AUDIT.md`) | live |
-| NVD poller | deployed; first production run got HTTP 503 from NVD; works locally |
-| Report fact-check (registries + Meta web search) | live (logs on `/api/status`); 3/3 local scenarios correct: real CVE → Verified, fabricated CVE → Likely false, uncited rumour → Unverified |
-| Repository analysis, citation checks, rule verdict, notifications | live |
-| Agentic investigation | local: 3 fixtures, verdicts unchanged, 2–8 tool calls each |
-| GitHub sign-in | live |
-| Connect repository + initial scan of the last 30 days | implemented; App install picker exercised locally |
-| Threat timeline (registries + Muse Spark, optional Muse Wonder conflict review) | **live** (Nov 4: case page on production built from GitHub Advisory DB, NVD and OSV records with a Muse Spark summary); Muse Wonder conflict review **local only** (off on production) (`docs/VALIDATION_TIMELINE.md`) |
-| User-impact simulation | local, in English and Korean |
-| Korean and other languages | local (Korean static dictionary; others via Muse Spark) |
-| Fix & create PR with Muse Code | **live**: draft PR chewonc/argus-demo-api#2 has Muse Code's edit, a runner-regenerated lockfile, and tests 2/2 passed. The patch was approved before any write; cancelling a run is also verified (`docs/VALIDATION_MUSE_CODE.md`). |
-| Fix & push (automatic merge after checks) | **implemented, not verified**: never run |
-| Muse Code → SaveBell MCP | **local**: Muse Code 1.4.14 called `list_findings` on a local SaveBell. Not verified from the Actions runner or against production. |
-| MCP server for coding agents | live (personal tokens, 4 tools) |
-| Email, X, LinkedIn, Threads | not available: no email provider configured; X API is paid; LinkedIn has no search API; Threads keyword search needs App Review |
+| **Watch** | GitHub-reviewed advisories (by webhook), the GitHub Advisory Database, NVD, CISA KEV, OSV.dev, OWASP GenAI and arXiv cs.CR, on a schedule (most every 30 minutes). A source is collected only when its published terms allow it. |
+| **Verify** | Every report is checked against its registry records and labelled by how well it is confirmed. A rumour stays a rumour. |
+| **Match** | Package versions in your lockfiles are compared with the affected ranges, and an optional static scan looks for risky code patterns. |
+| **Alert** | Each finding says **Affected**, **Not affected**, or **Unclear**, with the file and line it is based on. |
+| **Fix** | A dependency upgrade is prepared and run in *your own* GitHub Actions. A draft pull request is opened only after you approve the exact patch. |
 
-## Connect an AI coding agent (MCP)
+<br>
 
-Create a token in Settings → Connect AI agent. Order of preference:
+## 🧭 Can you trust it?
 
-1. **Meta Muse Code**: add to `~/.config/muse/settings.json` under `mcpServers` an entry `"savebell": { "type": "streamable-http", "url": "https://save-bell.vercel.app/api/mcp", "headers": { "Authorization": "Bearer <token>" } }`. Header values are literal; `${VAR}` is not expanded. Verified locally with Muse Code 1.4.14 calling `list_findings` (docs/VALIDATION_MUSE_CODE.md).
-2. **Claude Code**: `claude mcp add --transport http savebell https://save-bell.vercel.app/api/mcp --header "Authorization: Bearer <token>"`
-3. **ChatGPT Codex**: `[mcp_servers.savebell]` with `url` and `bearer_token_env_var` in `~/.codex/config.toml`.
-4. Any client that speaks Streamable HTTP MCP.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-The consumer Meta AI app does not support third-party MCP servers, so it is not listed. Tools: `list_findings`, `get_finding` (incl. report credibility), `get_file_context`, `report_result` (evidence is re-read; it never changes SaveBell's own verdict). End-to-end check over HTTP with a real token: `ARGUS_MCP_URL=… ARGUS_MCP_TOKEN=aw_… node --import tsx scripts/checks/mcp-live.mts [--report]` (auth refusals, all four tools, and a fabricated `report_result` that must be rejected).
+### Rules, not guesses
+The verdict comes from fixed rules: version ranges, supported vulnerability conditions and registry records. **The SaveBell server makes no AI calls at all.**
 
-## Security boundary
+</td>
+<td width="33%" valign="top">
 
-- The server reads repository metadata, trees and cited files at one commit. Nothing is cloned on the server and nothing from a repository is executed there.
-- Automated fixes run in the repository owner's own GitHub Actions. SaveBell sends no token to the runner; the runner proves which repository it is with a GitHub OIDC token and a single-use nonce. Secrets and AI keys are removed from the environment before tests run; the runner cannot push.
-- Writes happen only after explicit per-fix authorization, only to files on the allowlist, and only through the GitHub App; push mode merges only after passing checks and never bypasses branch protection.
-- Advisory, feed, web and repository text is untrusted data, fenced in prompts and in MCP output (`untrusted_*`).
+### "Unclear" is an answer
+When the evidence is not there, SaveBell says **Unclear** instead of assuming. Static scan matches are labelled **Possible issue**, never a confirmed vulnerability.
 
-## Data sources and attribution
+</td>
+<td width="33%" valign="top">
 
-SaveBell collects a source only when its published terms cover automated collection, storage and display, and that review is recorded in `lib/sources/terms.ts` and `docs/SOURCES_AUDIT.md` (terms read 2026-11-18). A public RSS feed alone is not treated as permission. This is a record of published terms, not legal advice.
+### Sources, cited
+Every report links back to its registry record (GitHub Advisory Database, NVD, OSV, CISA KEV, arXiv). You can check every claim yourself.
 
-| Source | Licence or terms | Attribution |
+</td>
+</tr>
+</table>
+
+Want to dig deeper with AI? Connect **your own** coding agent (Claude Code, Codex or any MCP client) and it can read alerts, check the cited code and propose a fix, using your own AI plan.
+
+<br>
+
+## 🛠️ When your code is affected
+
+| Option | What happens | Cost to you |
 |---|---|---|
-| [GitHub Advisory Database](https://github.com/advisories) (REST API and App webhook) | CC-BY 4.0 | GitHub Advisory Database, CC-BY 4.0. Each advisory links to its record at github.com/advisories. |
-| [NVD](https://nvd.nist.gov/) CVE API 2.0 | Public domain, with a requested notice | This product uses the NVD API but is not endorsed or certified by the NVD. |
-| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | CC0 1.0 | CISA Known Exploited Vulnerabilities Catalog. Use of this data is not an endorsement by CISA. |
-| [OSV.dev](https://osv.dev/) | Each record keeps its source's licence (mostly CC-BY 4.0 or CC0) | OSV.dev; each record links to osv.dev. Chainguard (CC-BY-NC-ND) and Debian (no licence stated) records are not collected. |
-| [OWASP GenAI Security Project](https://genai.owasp.org/) | CC BY-SA 4.0 | OWASP GenAI Security Project, CC BY-SA 4.0. |
-| [arXiv](https://arxiv.org/) (cs.CR feed, search query, id lookup) | Metadata CC0 1.0 | Thank you to arXiv for use of its open access interoperability. SaveBell is not endorsed by arXiv. Requests are limited to one every three seconds. |
+| **Auto Fix** | SaveBell prepares the upgrade and a small workflow runs it in your repository's GitHub Actions, with your tests. You review the patch, then approve a draft PR. | GitHub Actions free minutes (estimate shown before you run) |
+| **Your coding agent** | Your agent sends a fix over MCP. SaveBell checks the syntax and shows it for your approval. | Your own AI plan |
+| **Copy and talk it through** | SaveBell writes the context for you to paste into any AI chat. | Free |
+| **Scheduled runs** | Let SaveBell check and prepare fixes on a schedule. Up to 5 runs per day per user. | GitHub Actions free minutes |
 
-Not collected: every other feed that was in the earlier list (oss-security, Full Disclosure, Next.js releases, Hacker News search, Embrace The Red, Simon Willison, Project Zero, CERT/CC, MSRC, Trail of Bits, GitHub Blog, Hugging Face, AI Incident Database) has no explicit permission for this use; PortSwigger, Wiz, Snyk, infosec.exchange and Google News prohibit it. Records collected from them earlier are kept in storage for review but are no longer shown or returned by any API.
+> [!IMPORTANT]
+> **Nothing changes in your repository without your approval.** SaveBell checks your permissions first, never pushes on its own, and the runner in your Actions cannot push either.
 
-## Run it
+<br>
+
+## 💡 Principles
+
+- **Accessible.** One click to connect. Plain-language alerts. A demo you can open without signing in.
+- **Affordable.** No paid AI API on the server. Fixes use the free monthly GitHub Actions allowance that every account already has.
+- **Sustainable.** Small free-tier infrastructure, a daily run limit, and no hidden costs for you or for the project.
+- **Honest.** Evidence first. If SaveBell does not know, it says so.
+
+<br>
+
+## 🚀 What's next
+
+- [ ] **Everyone mode** for non-developers: register the services you use, get an alert when one of them has a security issue, a plain-language explanation of what it means for you, and step-by-step guidance on what to do.
+- [ ] **Team connect**, so a whole team sees the same alerts.
+- [ ] **More hardening** of the website itself.
+
+<br>
+
+## 🧪 Run it yourself
 
 ```bash
 npm ci
@@ -121,4 +117,23 @@ npm run dev
 npm test
 ```
 
-See `SETUP.md` for every variable, the GitHub App, the scheduler and the fix runner, and `CONTRIBUTING.md` for checks and ground rules. `docs/USER_GUIDE.md` walks through the product.
+| Guide | |
+|---|---|
+| [`SETUP.md`](SETUP.md) | Every variable, the GitHub App, the scheduler and the fix runner |
+| [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | A walkthrough of the product |
+| [`docs/TECHNICAL_OVERVIEW.md`](docs/TECHNICAL_OVERVIEW.md) | Architecture, security boundary, data sources and attribution, hackathon record |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Checks and ground rules |
+
+<br>
+
+<div align="center">
+
+<sub>Originally built at the <b>Meta Global AI Developer Hackathon</b> (November 2026), then rebuilt to make security monitoring and remediation accessible, affordable and sustainable for everyone.</sub>
+
+<sub>Data from the GitHub Advisory Database (CC-BY 4.0), NVD, CISA KEV, OSV.dev, OWASP GenAI Security Project (CC BY-SA 4.0) and arXiv. This product uses the NVD API but is not endorsed or certified by the NVD. Full attribution in <a href="docs/TECHNICAL_OVERVIEW.md#data-sources-and-attribution">the technical overview</a>.</sub>
+
+<br>
+
+<sub>Apache-2.0 · Made by <a href="https://github.com/chewonc">@chewonc</a></sub>
+
+</div>

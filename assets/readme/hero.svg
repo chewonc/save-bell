@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="SaveBell: hear the threat before it reaches your code">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B14"/>
+      <stop offset="0.55" stop-color="#12101F"/>
+      <stop offset="1" stop-color="#1A0F14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF5A4E" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#FF5A4E" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FF5A4E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB199"/>
+      <stop offset="1" stop-color="#FF4D4D"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFC9BD"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="440" rx="24"/></clipPath>
+    <style>
+      .ring { fill: none; stroke: #FF6A5C; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ring 3.2s cubic-bezier(.2,.6,.3,1) infinite; opacity: 0; }
+      .r2 { animation-delay: 1.07s; } .r3 { animation-delay: 2.13s; }
+      @keyframes ring { 0% { transform: scale(.35); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+      .bell { transform-box: fill-box; transform-origin: 50% 6%; animation: swing 3.2s ease-in-out infinite; }
+      @keyframes swing { 0%,60%,100% { transform: rotate(0); } 66% { transform: rotate(14deg); } 72% { transform: rotate(-11deg); } 78% { transform: rotate(7deg); } 84% { transform: rotate(-4deg); } 90% { transform: rotate(0); } }
+      .clap { transform-box: fill-box; transform-origin: 50% 0; animation: clap 3.2s ease-in-out infinite; }
+      @keyframes clap { 0%,60%,100% { transform: translateX(0); } 68% { transform: translateX(-5px); } 75% { transform: translateX(5px); } 82% { transform: translateX(-2px); } 90% { transform: translateX(0); } }
+      .tick { animation: scroll 36s linear infinite; }
+      @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-1240px); } }
+      .star { animation: tw 4s ease-in-out infinite; }
+      .s2 { animation-delay: 1.3s; } .s3 { animation-delay: 2.6s; }
+      @keyframes tw { 0%,100% { opacity: .15; } 50% { opacity: .9; } }
+      .dot { animation: blink 1.6s ease-in-out infinite; }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+      .t { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+      .m { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) { .ring, .bell, .clap, .tick, .star, .dot { animation: none; } .ring { opacity: .25; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="440" fill="url(#bg)"/>
+    <rect width="1200" height="440" fill="url(#grid)"/>
+    <circle class="star" cx="120" cy="70" r="1.6" fill="#fff"/>
+    <circle class="star s2" cx="1080" cy="60" r="1.4" fill="#fff"/>
+    <circle class="star s3" cx="990" cy="320" r="1.2" fill="#fff"/>
+    <circle class="star s2" cx="640" cy="40" r="1.2" fill="#fff"/>
+    <circle class="star" cx="1140" cy="200" r="1.4" fill="#fff"/>
+    <circle class="star s3" cx="60" cy="300" r="1.2" fill="#fff"/>
+
+    <!-- bell -->
+    <g transform="translate(250 196)">
+      <circle r="190" fill="url(#glow)"/>
+      <circle class="ring" r="110"/>
+      <circle class="ring r2" r="110"/>
+      <circle class="ring r3" r="110"/>
+      <g class="bell">
+        <path d="M0 -92c7 0 12 5 12 12v6c34 8 56 37 56 72v40l20 26c4 6 0 14-7 14H-81c-7 0-11-8-7-14l20-26V-2c0-35 22-64 56-72v-6c0-7 5-12 12-12z" fill="url(#bell)"/>
+        <path d="M-44 -6c0-22 12-40 30-48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+        <g class="clap"><circle cy="92" r="17" fill="#FFD3C7"/></g>
+      </g>
+    </g>
+
+    <!-- copy -->
+    <g transform="translate(500 0)">
+      <rect x="0" y="92" width="238" height="30" rx="15" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".14"/>
+      <circle class="dot" cx="18" cy="107" r="4.5" fill="#3BE38B"/>
+      <text class="t" x="32" y="112" font-size="13.5" fill="#C9C7D6" letter-spacing=".4">Live · open source · no server AI</text>
+      <text class="t" x="-4" y="200" font-size="92" font-weight="800" fill="url(#title)" letter-spacing="-3">SaveBell</text>
+      <text class="t" x="0" y="250" font-size="27" font-weight="600" fill="#F3F1FA" letter-spacing="-.4">Hear the threat before it reaches your code.</text>
+      <text class="t" x="0" y="290" font-size="18" fill="#A9A6BC">Security monitoring and one-click remediation for everyone,</text>
+      <text class="t" x="0" y="314" font-size="18" fill="#A9A6BC">checked by rules and sources, fixed only with your approval.</text>
+    </g>
+
+    <!-- ticker -->
+    <rect y="384" width="1200" height="56" fill="#000" fill-opacity=".35"/>
+    <line x1="0" y1="384" x2="1200" y2="384" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <g class="tick m" font-size="13" fill="#8E8BA3" letter-spacing="1.2">
+      <text x="24" y="418">GITHUB ADVISORIES  ◆  NVD  ◆  CISA KEV  ◆  OSV.DEV  ◆  OWASP GENAI  ◆  ARXIV CS.CR  ◆  LOCKFILE MATCH  ◆  STATIC SCAN  ◆  MCP  ◆  DRAFT PR AFTER APPROVAL  ◆</text>
+      <text x="1264" y="418">GITHUB ADVISORIES  ◆  NVD  ◆  CISA KEV  ◆  OSV.DEV  ◆  OWASP GENAI  ◆  ARXIV CS.CR  ◆  LOCKFILE MATCH  ◆  STATIC SCAN  ◆  MCP  ◆  DRAFT PR AFTER APPROVAL  ◆</text>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="439" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+</svg>
