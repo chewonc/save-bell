@@ -47,7 +47,7 @@ function TechnicalDetails({ fix }: { fix: Fix }) {
   return (
     <details className="disclose"><summary>Technical details</summary>
       <div className="grid gap-4 mt-3 text-[calc(12px*var(--ui))]">
-        {fix.summary && <div><div className="label">{fix.agent === "muse-code" ? "Muse Code's note (written before the checks)" : "Proposal note"}</div><p>{fix.summary}</p></div>}
+        {fix.summary && <div><div className="label">{fix.agent === "muse-code" ? "Muse Code's note (written before the checks)" : fix.agent === "user-agent" ? "Your agent's note" : "Proposal note"}</div><p>{fix.summary}</p></div>}
         {fix.post_check && fix.status !== "validated" && <PostCheckView fix={fix} />}
         {fix.error && <div><div className="label">Error</div><p className="mono [overflow-wrap:anywhere]">{fix.error}</p></div>}
         <StatusLadder fix={fix} />
@@ -209,7 +209,7 @@ export function Remediation({ assessmentId, initial, canAct, runnerEnabled, defa
       <div className="grid gap-3">
         <h3 className="text-[calc(15px*var(--ui))] font-semibold">Patch ready for review</h3>
         {patchChanged && <p role="alert" className="text-[calc(13px*var(--ui))] tone-warn">The checks changed the patch. Nothing was written. Review the final changes below, then approve them.</p>}
-        <p className="text-[calc(13px*var(--ui))] text-ink2">{status === "validated" ? "The change ran in your GitHub Actions. Review it, then approve." : "SaveBell drafted a proposed fix."}</p>
+        <p className="text-[calc(13px*var(--ui))] text-ink2">{fix.agent === "user-agent" ? "Your coding agent sent this change. SaveBell checked the syntax but did not run your tests. Review it, then approve." : status === "validated" ? "The change ran in your GitHub Actions. Review it, then approve." : "SaveBell drafted a proposed fix."}</p>
         {status === "validated" && <PostCheckView fix={fix} />}
         <Checks items={needsCheck ? fixChecks(fix).map((c) => (c.text === "Not tested yet" ? { ...c, text: "Not checked in an isolated environment yet" } : c)) : fixChecks(fix)} />
         {writeFailed && <p role="alert" className="text-[calc(13px*var(--ui))] tone-bad">The last attempt to write didn&apos;t finish. If a branch named {branch} exists on GitHub, it was created by that attempt; nothing else was changed.</p>}
