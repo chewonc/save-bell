@@ -118,7 +118,7 @@ export async function planFixes(a: Assessment, f: Finding | null, items: Item[],
   const rule = ruleFor(f?.ids ?? []);
   const out: FixPlans = { assessment_id: a.id, verdict: a.verdict, confirmed, analyzer: a.analyzer ?? "rules-1", needs_recheck: null,
     dependency: { available: false, reason: "" }, code: { available: false, reason: rule ? rule.no_code_fix_reason : "SaveBell has no deterministic code-fix rule for this advisory. A code change would need your own AI agent or a manual fix." },
-    ai: { available: false, reason: "AI fixes are not offered in this release. Use your own AI agent over MCP, or fix it by hand." } };
+    ai: { available: false, reason: "SaveBell does not run AI. To fix the code with your own AI, choose \"My coding agent\" in Settings → AI execution; your agent then sends a fix you approve here. Or fix it by hand." } };
   if (a.verdict === "Not Affected") { out.dependency = { available: false, reason: "The verdict is Not Affected, so no fix is proposed." }; return out; }
   // Possible issue: verify first. A plan is offered only after the deterministic precondition re-check ran.
   if (!confirmed && a.analyzer !== ANALYZER_RULES_2) {

@@ -76,7 +76,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               ))}
             </ul>
           )}
-          <More><p>Works with Claude Code, Codex, Meta Muse Code or any MCP-capable agent, using your own AI plan. Through MCP your agent can read alerts and the cited code and report what it finds; SaveBell re-checks every line it cites. It cannot push code: changes stay in your editor until you approve them there. The connection key is shown once and can be revoked here with Disconnect.</p></More>
+          <More><p>Works with Claude Code, Codex or any MCP-capable agent, using your own AI plan. Through MCP your agent can read alerts and the cited code and report what it finds; SaveBell re-checks every line it cites. It cannot push code: changes stay in your editor until you approve them there. The connection key is shown once and can be revoked here with Disconnect.</p></More>
         </Section>
 
         <Section id="ai-execution" title="AI execution" desc="Whether AI-made fixes are accepted. SaveBell never runs AI on its own servers.">
@@ -106,7 +106,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           </form>
           <More label="How it works"><ul className="list-disc pl-5 grid gap-1">
             <li>This setting only chooses the destination. Every repository change still needs your explicit approval of the exact patch.</li>
-            <li>Muse Code prepares and validates the patch in an isolated runner first; nothing is written before you approve.</li>
+            <li>The SaveBell runner prepares and validates the patch in your GitHub Actions first; nothing is written before you approve.</li>
             <li>Draft PRs are never merged automatically.</li>
             <li>Push to branch creates a new branch, respects branch protection, and never modifies your default branch.</li>
             <li>The repository must also allow changes on Repositories, and the GitHub App needs write access; with &quot;No repository writes&quot; neither is needed.</li>

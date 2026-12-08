@@ -40,7 +40,7 @@ export async function GET(req: Request) {
   const actionable = !!plans?.dependency.available;
   const history = await store.verdictHistory(a.repo, a.finding_id, 20).catch(() => []);
   const blocker = a.verdict === "Not Affected" ? "This finding does not affect your code; there is nothing to fix." : automationBlocker(a, { dependencyPlan: actionable, fixEnabled: env.FIX_ENABLED, allowPr: !!ur?.allow_pr, isDemo: demo, hasInstallation: !!inst, writePermission, permission: perm, mode });
-  const runnerMissing = env.FIX_ENABLED && !hasRunner() ? "Deployment configuration: the Muse Code runner is not configured, so patches are previewed by Muse Spark and syntax-checked only." : null;
+  const runnerMissing = env.FIX_ENABLED && !hasRunner() ? "Deployment configuration: the SaveBell runner is not configured, so patches are previewed and syntax-checked only." : null;
   // How the user can grant what is missing, in the fewest steps (never bypassing GitHub's own approval):
   //   install        the App is not installed on this repository: guided connect flow (Settings → Repositories)
   //   accept         the installation lacks Contents/Pull requests write: GitHub's own page for reviewing the App's permissions

@@ -17,7 +17,7 @@ test("prompt still names the alert and asks for read-only verification or an app
 test("layout: agent use first, prompt visible by default and identical to what Copy copies, MCP optional, no Preview", () => {
   for (const verified of [true, false]) {
     const html = renderToStaticMarkup(createElement(AskAgent, { id: ID, connected: false, verified }));
-    assert.match(html, /Use your own AI agent/); assert.match(html, /Claude Code, Codex, or Muse Code/);
+    assert.match(html, /Use your own AI agent/); assert.match(html, /Claude Code, Codex, or another coding agent/);
     assert.doesNotMatch(html, /Preview/); assert.doesNotMatch(html, /<pre[^>]*shidden/);
     const pre = /<pre[^>]*>([\s\S]*?)<\/pre>/.exec(html)?.[1].replace(/&#x27;/g, "'");
     assert.equal(pre, agentPrompt(ID, verified));
