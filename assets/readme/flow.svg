@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="How SaveBell works: watch, verify, match, alert, fix">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E0D18"/>
+      <stop offset="1" stop-color="#161221"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7C6CFF"/>
+      <stop offset=".5" stop-color="#FF6A5C"/>
+      <stop offset="1" stop-color="#3BE38B"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="1200" height="300" rx="24"/></clipPath>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+      .m { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+      .pulse { animation: travel 6s cubic-bezier(.45,0,.55,1) infinite; }
+      @keyframes travel { 0% { transform: translateX(0); opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { transform: translateX(960px); opacity: 0; } }
+      .node { transform-box: fill-box; transform-origin: center; animation: pop 6s ease-in-out infinite; }
+      .n1 { animation-delay: 0s; } .n2 { animation-delay: 1.4s; } .n3 { animation-delay: 2.8s; } .n4 { animation-delay: 4.2s; } .n5 { animation-delay: 5.6s; }
+      @keyframes pop { 0%,12%,100% { stroke-opacity: .18; } 4% { stroke-opacity: 1; } }
+      .dash { stroke-dasharray: 4 8; animation: dash 1.2s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -12; } }
+      @media (prefers-reduced-motion: reduce) { .pulse, .node, .dash { animation: none; } .pulse { opacity: 0; } }
+    </style>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <line x1="120" y1="112" x2="1080" y2="112" stroke="url(#line)" stroke-opacity=".7" stroke-width="2.5" class="dash"/>
+    <g class="pulse"><circle cx="120" cy="112" r="7" fill="#fff"/><circle cx="120" cy="112" r="16" fill="#fff" fill-opacity=".12"/></g>
+
+    <g class="t" text-anchor="middle">
+      <g transform="translate(120 112)">
+        <circle class="node n1" r="38" fill="#1C1830" stroke="#7C6CFF" stroke-width="2"/>
+        <path d="M-14 -6a14 14 0 0 1 28 0M-22 -6a22 22 0 0 1 44 0" fill="none" stroke="#B8AFFF" stroke-width="3" stroke-linecap="round"/><circle cy="6" r="5" fill="#B8AFFF"/>
+        <text y="70" font-size="23" font-weight="700" fill="#F3F1FA">Watch</text>
+        <text y="100" font-size="16" fill="#A9A6BC">Advisories, NVD, KEV,</text>
+        <text y="122" font-size="16" fill="#A9A6BC">OSV, OWASP, arXiv</text>
+      </g>
+      <g transform="translate(360 112)">
+        <circle class="node n2" r="38" fill="#1C1830" stroke="#A77BFF" stroke-width="2"/>
+        <path d="M-12 0l8 8 16-16" fill="none" stroke="#D3BDFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text y="70" font-size="23" font-weight="700" fill="#F3F1FA">Verify</text>
+        <text y="100" font-size="16" fill="#A9A6BC">Fact-checked against</text>
+        <text y="122" font-size="16" fill="#A9A6BC">the original registries</text>
+      </g>
+      <g transform="translate(600 112)">
+        <circle class="node n3" r="38" fill="#24162A" stroke="#FF6A5C" stroke-width="2"/>
+        <text class="m" y="7" font-size="20" font-weight="700" fill="#FFB199">{ }</text>
+        <text y="70" font-size="23" font-weight="700" fill="#F3F1FA">Match</text>
+        <text y="100" font-size="16" fill="#A9A6BC">Your lockfiles and code,</text>
+        <text y="122" font-size="16" fill="#A9A6BC">by rules, to the line</text>
+      </g>
+      <g transform="translate(840 112)">
+        <circle class="node n4" r="38" fill="#24162A" stroke="#FFB020" stroke-width="2"/>
+        <path d="M0 -14v14" stroke="#FFD27A" stroke-width="4" stroke-linecap="round"/><circle cy="10" r="2.8" fill="#FFD27A"/>
+        <text y="70" font-size="23" font-weight="700" fill="#F3F1FA">Alert</text>
+        <text y="100" font-size="16" fill="#A9A6BC">Affected · Not affected</text>
+        <text y="122" font-size="16" fill="#A9A6BC">· or honestly "Unclear"</text>
+      </g>
+      <g transform="translate(1080 112)">
+        <circle class="node n5" r="38" fill="#122420" stroke="#3BE38B" stroke-width="2"/>
+        <path d="M-8 -12v24M8 -12v8a8 8 0 0 1-8 8h-8" fill="none" stroke="#8BF5BE" stroke-width="3.5" stroke-linecap="round"/><circle cx="8" cy="-14" r="3.5" fill="#8BF5BE"/>
+        <text y="70" font-size="23" font-weight="700" fill="#F3F1FA">Fix</text>
+        <text y="100" font-size="16" fill="#A9A6BC">In your GitHub Actions,</text>
+        <text y="122" font-size="16" fill="#A9A6BC">PR only after you approve</text>
+      </g>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="299" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+</svg>
