@@ -13,7 +13,8 @@
 <img src="https://img.shields.io/badge/Bring_your_own_agent-MCP-16131F?style=flat-square" alt="Bring your own agent over MCP">
 <img src="https://img.shields.io/badge/Next.js-16-16131F?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
 
-<h3>New threats appear every day. You should not need a security team to know which ones touch your code.</h3>
+<h3>New threats appear every day.<br>
+You should not need a security team to know which ones touch your code.</h3>
 
 <a href="#-why-savebell">Why</a> ·
 <a href="#-how-it-works">How it works</a> ·
